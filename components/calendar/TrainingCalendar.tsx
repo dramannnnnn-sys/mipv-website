@@ -440,7 +440,7 @@ export function TrainingCalendar({
         {upcoming.length === 0 ? (
           <p className="mt-5 border border-line bg-paper p-6 text-ink/85">{t.noneScheduled}</p>
         ) : (
-          <ul className="mt-5 divide-y divide-line border border-line bg-white">
+          <ul className="mt-5 max-w-5xl divide-y divide-line border border-line bg-white">
             {upcoming.map((s) => {
               const c = courseMap.get(s.courseId)!;
               const isOpen = open(s);
