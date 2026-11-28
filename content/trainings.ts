@@ -72,8 +72,8 @@ export const courses: Course[] = [
     mode: { en: "Live online", bm: "Dalam talian secara langsung" },
     duration: { en: "2 days", bm: "2 hari" },
     language: { en: "English / Bahasa Melayu", bm: "Bahasa Melayu / Inggeris" },
-    fee: 650,
-    group: { price: 6000, maxParticipants: 20 },
+    fee: 600,
+    group: { price: 4500, maxParticipants: 20 },
   },
 ];
 
