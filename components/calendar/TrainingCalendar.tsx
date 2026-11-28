@@ -281,6 +281,13 @@ export function TrainingCalendar({
   const notice = t.notice.map((n) => fill(n, { min: TRAINING_RULES.minParticipants, days: TRAINING_RULES.confirmDaysBefore }));
 
   const CourseFacts = ({ c, s }: { c: Course; s?: Session }) => (
+    <>
+    {c.note && (
+      <p className="mt-3 flex items-start gap-2 border-l-4 border-[#c9a24a] bg-paper px-3 py-2 text-[0.9375rem] font-semibold text-ink">
+        <Info aria-hidden="true" size={17} className="mt-0.5 shrink-0 text-brand" />
+        {c.note[lang]}
+      </p>
+    )}
     <dl className="mt-4 grid gap-x-6 gap-y-2 text-[0.9375rem] sm:grid-cols-2">
       <div className="flex items-center gap-2">
         <MonitorPlay aria-hidden="true" size={17} className="shrink-0 text-brand" />
@@ -305,6 +312,7 @@ export function TrainingCalendar({
         <dd>{c.language[lang]}</dd>
       </div>
     </dl>
+    </>
   );
 
   const Fees = ({ c }: { c: Course }) => (

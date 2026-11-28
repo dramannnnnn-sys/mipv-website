@@ -25,6 +25,8 @@ export type Course = {
   fee: number;
   /** Optional group bundle. */
   group?: { price: number; maxParticipants: number };
+  /** Optional short note shown on the course card, e.g. a prerequisite. */
+  note?: Bilingual;
 };
 
 export type Session = {
@@ -74,6 +76,10 @@ export const courses: Course[] = [
     language: { en: "English / Bahasa Melayu", bm: "Bahasa Melayu / Inggeris" },
     fee: 600,
     group: { price: 4500, maxParticipants: 20 },
+    note: {
+      en: "Recommended: attend the MS ISO 9001:2026 Introduction and Understanding course first.",
+      bm: "Disyorkan menghadiri kursus Pengenalan dan Pemahaman MS ISO 9001:2026 terlebih dahulu.",
+    },
   },
 ];
 
