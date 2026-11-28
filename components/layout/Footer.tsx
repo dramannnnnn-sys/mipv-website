@@ -17,6 +17,7 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
     { slug: "services", label: nav.services },
     { slug: "approach", label: nav.approach },
     { slug: "industries", label: nav.industries },
+    { slug: "calendar", label: nav.calendar },
     { slug: "join", label: nav.join },
     { slug: "contact", label: nav.contact },
   ];

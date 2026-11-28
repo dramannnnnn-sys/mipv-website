@@ -48,6 +48,11 @@ export const bm: Dictionary = {
         description:
           "Hubungi MIPV di Nilai, Negeri Sembilan, Malaysia. E-mel enquiry@mipv.com.my telefon +60 17-444 9446 / +60 18-955 3551, atau WhatsApp +60 17-444 9446.",
       },
+      calendar: {
+        title: "Kalendar Kami",
+        description:
+          "Kalendar latihan MIPV: program akan datang seperti ISO 9001 dan ISO 45001, dengan pendaftaran dalam talian.",
+      },
       join: {
         title: "Sertai Kami",
         description:
@@ -77,6 +82,7 @@ export const bm: Dictionary = {
     approach: "PENDEKATAN",
     industries: "INDUSTRI",
     contact: "HUBUNGI",
+    calendar: "KALENDAR",
     join: "SERTAI KAMI",
     cta: "HUBUNGI KAMI",
     openMenu: "Buka menu",
@@ -717,6 +723,76 @@ export const bm: Dictionary = {
     },
   },
 
+  calendar: {
+    heading: "KALENDAR KAMI",
+    subheading: "PROGRAM LATIHAN AKAN DATANG.",
+    intro:
+      "Lihat program latihan MIPV yang telah dijadualkan dan daftar terus secara dalam talian. Pasukan kami akan menghubungi anda untuk mengesahkan pendaftaran dan butiran pembayaran.",
+    noticeHeading: "MAKLUMAN",
+    notice: [
+      "Setiap latihan memerlukan minimum {min} orang peserta untuk diteruskan.",
+      "Setiap latihan akan disahkan 1 minggu sebelum tarikh latihan. Peserta yang berdaftar akan dimaklumkan.",
+    ],
+    calendarLabel: "Kalendar latihan",
+    prevMonth: "Bulan sebelumnya",
+    nextMonth: "Bulan seterusnya",
+    weekdays: ["Isn", "Sel", "Rab", "Kha", "Jum", "Sab", "Ahd"],
+    legend: "Latihan dijadualkan",
+    listHeading: "LATIHAN AKAN DATANG",
+    noneScheduled: "Tiada tarikh latihan dijadualkan buat masa ini. Anda boleh mendaftar minat di bawah dan kami akan menghubungi anda apabila tarikh diumumkan.",
+    coursesHeading: "PROGRAM – TARIKH AKAN DIUMUMKAN",
+    tba: "Tarikh akan diumumkan",
+    perParticipant: "setiap peserta",
+    groupLabel: "Pakej kumpulan",
+    groupValue: "RM {price} untuk sehingga {max} peserta",
+    mode: "Mod",
+    duration: "Tempoh",
+    language: "Bahasa",
+    time: "Masa",
+    register: "DAFTAR",
+    registerInterest: "DAFTAR MINAT",
+    closed: "Pendaftaran ditutup",
+    form: {
+      heading: "BORANG PENDAFTARAN",
+      requiredNote: "Ruangan bertanda * wajib diisi.",
+      target: "Latihan",
+      targetPlaceholder: "Pilih latihan",
+      interestSuffix: "tarikh akan diumumkan (daftar minat)",
+      fullName: "Nama Penuh",
+      phone: "Nombor Telefon",
+      email: "E-mel",
+      organisation: "Organisasi",
+      consent:
+        "Saya bersetuju MIPV mengumpul dan menggunakan data peribadi yang saya berikan untuk memproses pendaftaran latihan saya, selaras dengan",
+      consentLink: "Dasar Privasi",
+      submit: "DAFTAR",
+      submitting: "SEDANG DIHANTAR…",
+      successHeading: "TERIMA KASIH. PENDAFTARAN ANDA TELAH DITERIMA.",
+      successText:
+        "Kami akan menghubungi anda untuk mengesahkan pendaftaran. Setiap latihan memerlukan minimum {min} orang peserta dan akan disahkan 1 minggu sebelum tarikh latihan.",
+      sendAnother: "Daftar peserta lain",
+      errorSummary: "Sila betulkan ruangan yang ditandakan.",
+      errors: {
+        target: "Sila pilih latihan yang masih dibuka untuk pendaftaran.",
+        fullName: "Sila masukkan nama penuh anda.",
+        phone: "Sila masukkan nombor telefon yang sah.",
+        email: "Sila masukkan alamat e-mel yang sah.",
+        organisation: "Sila masukkan nama organisasi anda.",
+        consent: "Sila sahkan persetujuan anda supaya kami boleh memproses pendaftaran anda.",
+        tooLong: "Maklumat ini terlalu panjang.",
+        captcha: "Sila lengkapkan semakan keselamatan.",
+      },
+      server: {
+        notConfigured:
+          "Pendaftaran dalam talian belum tersedia. Pendaftaran anda belum dihantar. Sila hubungi kami melalui e-mel atau telefon.",
+        rateLimited: "Terlalu banyak penghantaran diterima daripada sambungan anda. Sila tunggu beberapa minit dan cuba lagi.",
+        rejected: "Pendaftaran anda tidak dapat disahkan. Sila cuba lagi, atau hubungi kami terus.",
+        failed: "Pendaftaran anda tidak dapat dihantar kerana masalah teknikal. Sila cuba sebentar lagi, atau hubungi kami terus.",
+        network: "Kami tidak dapat menghubungi pelayan. Sila semak sambungan anda dan cuba lagi.",
+      },
+    },
+  },
+
   join: {
     heading: "SERTAI KAMI",
     subheading: "BINA NILAI BERSAMA MIPV.",
@@ -804,14 +880,14 @@ export const bm: Dictionary = {
         {
           title: "2. Data peribadi yang dikumpul",
           body: [
-            "Apabila anda menghantar borang pertanyaan, kami mengumpul maklumat yang anda berikan, iaitu nama penuh, organisasi, alamat e-mel, nombor telefon (jika diberikan), perkhidmatan yang diminati, perkara dan mesej. Apabila anda menghantar borang Sertai Kami, kami mengumpul nama penuh, alamat e-mel, nombor telefon, resume dan pitch anda.",
+            "Apabila anda menghantar borang pertanyaan, kami mengumpul maklumat yang anda berikan, iaitu nama penuh, organisasi, alamat e-mel, nombor telefon (jika diberikan), perkhidmatan yang diminati, perkara dan mesej. Apabila anda mendaftar untuk latihan, kami mengumpul nama penuh, nombor telefon, alamat e-mel, organisasi dan latihan yang dipilih. Apabila anda menghantar borang Sertai Kami, kami mengumpul nama penuh, alamat e-mel, nombor telefon, resume dan pitch anda.",
             "Apabila anda melayari laman web ini, penyedia hos kami mungkin memproses maklumat teknikal yang terhad seperti alamat IP, jenis pelayar dan masa akses, bagi tujuan keselamatan dan operasi.",
           ],
         },
         {
           title: "3. Cara data peribadi digunakan",
           body: [
-            "Kami menggunakan data peribadi untuk menjawab pertanyaan anda, menilai permohonan melalui borang Sertai Kami bagi peluang yang sesuai, berhubung dengan anda mengenai perkhidmatan yang ditanya, menyimpan rekod surat-menyurat, serta melindungi keselamatan laman web dan mencegah penyalahgunaan borang pertanyaan.",
+            "Kami menggunakan data peribadi untuk menjawab pertanyaan anda, memproses pendaftaran latihan, menilai permohonan melalui borang Sertai Kami bagi peluang yang sesuai, berhubung dengan anda mengenai perkhidmatan yang ditanya, menyimpan rekod surat-menyurat, serta melindungi keselamatan laman web dan mencegah penyalahgunaan borang pertanyaan.",
             "Kami tidak menggunakan data peribadi anda untuk pemasaran yang tidak diminta, dan kami tidak menjual data peribadi.",
           ],
         },

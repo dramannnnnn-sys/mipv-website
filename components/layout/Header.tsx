@@ -25,6 +25,7 @@ export function Header({ locale, nav }: { locale: Locale; nav: Dictionary["nav"]
     { slug: "services", label: nav.services },
     { slug: "approach", label: nav.approach },
     { slug: "industries", label: nav.industries },
+    { slug: "calendar", label: nav.calendar },
     { slug: "join", label: nav.join },
     { slug: "contact", label: nav.contact },
   ];
@@ -78,7 +79,7 @@ export function Header({ locale, nav }: { locale: Locale; nav: Dictionary["nav"]
         </Link>
 
         <nav aria-label={nav.mainNavLabel} className="hidden xl:block">
-          <ul className="flex items-center gap-4 2xl:gap-7">
+          <ul className="flex items-center gap-3 2xl:gap-4">
             {items.map((item) => {
               const active = isActive(item.slug);
               return (
@@ -87,7 +88,7 @@ export function Header({ locale, nav }: { locale: Locale; nav: Dictionary["nav"]
                     href={href(locale, item.slug)}
                     aria-current={active ? "page" : undefined}
                     className={cx(
-                      "relative inline-flex min-h-11 items-center font-heading text-[0.875rem] font-extrabold tracking-[0.08em] whitespace-nowrap transition-colors",
+                      "relative inline-flex min-h-11 items-center font-heading text-[0.8125rem] font-extrabold 2xl:text-[0.875rem] tracking-[0.08em] whitespace-nowrap transition-colors",
                       active ? "text-brand" : "text-ink hover:text-brand",
                       "after:absolute after:inset-x-0 after:bottom-1.5 after:h-[3px] after:origin-left after:bg-brand after:transition-transform",
                       active ? "after:scale-x-100" : "after:scale-x-0 hover:after:scale-x-100",
@@ -103,12 +104,6 @@ export function Header({ locale, nav }: { locale: Locale; nav: Dictionary["nav"]
 
         <div className="flex items-center gap-3 lg:gap-5">
           <LanguageSwitcher locale={locale} label={nav.languageLabel} className="hidden sm:flex" />
-          <Link
-            href={href(locale, "contact")}
-            className="btn btn-primary hidden min-h-11 px-5 text-[0.8125rem] 2xl:inline-flex"
-          >
-            {nav.cta}
-          </Link>
           <button
             ref={toggleRef}
             type="button"

@@ -48,6 +48,11 @@ export const en = {
         description:
           "Contact MIPV in Nilai, Negeri Sembilan, Malaysia. Email enquiry@mipv.com.my call +60 17-444 9446 / +60 18-955 3551, or WhatsApp +60 17-444 9446.",
       },
+      calendar: {
+        title: "Our Calendar",
+        description:
+          "MIPV training calendar: upcoming programmes such as ISO 9001 and ISO 45001, with online registration.",
+      },
       join: {
         title: "Join Us",
         description:
@@ -76,6 +81,7 @@ export const en = {
     approach: "OUR APPROACH",
     industries: "INDUSTRIES",
     contact: "CONTACT",
+    calendar: "CALENDAR",
     join: "JOIN US",
     cta: "GET IN TOUCH",
     openMenu: "Open menu",
@@ -715,6 +721,76 @@ export const en = {
     },
   },
 
+  calendar: {
+    heading: "OUR CALENDAR",
+    subheading: "UPCOMING TRAINING PROGRAMMES.",
+    intro:
+      "View MIPV's scheduled training programmes and register directly online. Our team will contact you to confirm your registration and payment details.",
+    noticeHeading: "PLEASE NOTE",
+    notice: [
+      "Each training requires a minimum of {min} participants to proceed.",
+      "Each training is confirmed 1 week before the training date. Registered participants will be notified.",
+    ],
+    calendarLabel: "Training calendar",
+    prevMonth: "Previous month",
+    nextMonth: "Next month",
+    weekdays: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+    legend: "Training scheduled",
+    listHeading: "UPCOMING TRAININGS",
+    noneScheduled: "No training dates are scheduled at the moment. You can register your interest below and we will contact you when dates are announced.",
+    coursesHeading: "PROGRAMMES – DATES TO BE ANNOUNCED",
+    tba: "Dates to be announced",
+    perParticipant: "per participant",
+    groupLabel: "Group bundle",
+    groupValue: "RM {price} for up to {max} participants",
+    mode: "Mode",
+    duration: "Duration",
+    language: "Language",
+    time: "Time",
+    register: "REGISTER",
+    registerInterest: "REGISTER INTEREST",
+    closed: "Registration closed",
+    form: {
+      heading: "REGISTRATION FORM",
+      requiredNote: "Fields marked * are required.",
+      target: "Training",
+      targetPlaceholder: "Select a training",
+      interestSuffix: "dates to be announced (register interest)",
+      fullName: "Full Name",
+      phone: "Contact Number",
+      email: "Email",
+      organisation: "Organisation",
+      consent:
+        "I consent to MIPV collecting and using the personal data I have provided to process my training registration, in accordance with the",
+      consentLink: "Privacy Policy",
+      submit: "REGISTER",
+      submitting: "SUBMITTING…",
+      successHeading: "THANK YOU. YOUR REGISTRATION HAS BEEN RECEIVED.",
+      successText:
+        "We will contact you to confirm your registration. Each training requires a minimum of {min} participants and is confirmed 1 week before the training date.",
+      sendAnother: "Register another participant",
+      errorSummary: "Please correct the highlighted fields.",
+      errors: {
+        target: "Please select a training that is open for registration.",
+        fullName: "Please enter your full name.",
+        phone: "Please enter a valid contact number.",
+        email: "Please enter a valid email address.",
+        organisation: "Please enter your organisation's name.",
+        consent: "Please confirm your consent so that we can process your registration.",
+        tooLong: "This entry is too long.",
+        captcha: "Please complete the security check.",
+      },
+      server: {
+        notConfigured:
+          "Online registration is not yet available. Your registration has not been sent. Please contact us by email or telephone.",
+        rateLimited: "Too many submissions have been received from your connection. Please wait a few minutes and try again.",
+        rejected: "Your registration could not be verified. Please try again, or contact us directly.",
+        failed: "Your registration could not be sent due to a technical problem. Please try again shortly, or contact us directly.",
+        network: "We could not reach the server. Please check your connection and try again.",
+      },
+    },
+  },
+
   join: {
     heading: "JOIN US",
     subheading: "BUILD VALUE WITH MIPV.",
@@ -802,14 +878,14 @@ export const en = {
         {
           title: "2. Personal data we collect",
           body: [
-            "When you submit the enquiry form, we collect the information you provide: your full name, organisation, email address, contact number (if provided), service of interest, subject and message. When you submit the Join Us form, we collect your full name, email address, contact number, resume and pitch.",
+            "When you submit the enquiry form, we collect the information you provide: your full name, organisation, email address, contact number (if provided), service of interest, subject and message. When you register for a training, we collect your full name, contact number, email address, organisation and the training selected. When you submit the Join Us form, we collect your full name, email address, contact number, resume and pitch.",
             "When you visit the website, our hosting provider may process limited technical information such as your IP address, browser type and the time of access, for security and operational purposes.",
           ],
         },
         {
           title: "3. How we use personal data",
           body: [
-            "We use personal data to respond to your enquiry, to consider submissions made through the Join Us form for suitable opportunities, to communicate with you about the services you have asked about, to keep a record of our correspondence, and to protect the security of the website and prevent misuse of the enquiry form.",
+            "We use personal data to respond to your enquiry, to process training registrations, to consider submissions made through the Join Us form for suitable opportunities, to communicate with you about the services you have asked about, to keep a record of our correspondence, and to protect the security of the website and prevent misuse of the enquiry form.",
             "We do not use your personal data for unsolicited marketing, and we do not sell personal data.",
           ],
         },
