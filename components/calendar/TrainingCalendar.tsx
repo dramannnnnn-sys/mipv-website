@@ -440,7 +440,7 @@ export function TrainingCalendar({
         {upcoming.length === 0 ? (
           <p className="mt-5 border border-line bg-paper p-6 text-ink/85">{t.noneScheduled}</p>
         ) : (
-          <ul className="mt-5 max-w-5xl divide-y divide-line border border-line bg-white">
+          <ul className="mt-5 max-w-5xl space-y-3">
             {upcoming.map((s) => {
               const c = courseMap.get(s.courseId)!;
               const isOpen = open(s);
@@ -451,8 +451,8 @@ export function TrainingCalendar({
                   key={s.id}
                   id={`session-${s.id}`}
                   className={cx(
-                    "grid scroll-mt-28 grid-cols-[4.75rem_1fr] transition-colors sm:grid-cols-[5.5rem_1fr]",
-                    highlight === s.id && "bg-rose-mist/60",
+                    "grid scroll-mt-28 grid-cols-[4.75rem_1fr] border bg-white transition-colors sm:grid-cols-[5.5rem_1fr] md:h-36",
+                    highlight === s.id ? "border-brand bg-rose-mist/60" : "border-line",
                   )}
                 >
                   <div className="flex flex-col items-center justify-center bg-brand px-2 py-3 text-center text-white">
@@ -469,23 +469,23 @@ export function TrainingCalendar({
                   </div>
                   <div className="flex min-w-0 flex-col gap-3 px-4 py-3 md:flex-row md:items-center md:justify-between md:gap-6 md:px-5">
                     <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                        <h3 className="font-heading text-[1.0625rem] font-extrabold leading-snug text-ink">{c.title[lang]}</h3>
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 md:flex-nowrap">
+                        <h3 className="font-heading text-[1.0625rem] font-extrabold leading-snug text-ink md:truncate">{c.title[lang]}</h3>
                         <span
                           className={cx(
-                            "px-2 py-0.5 font-heading text-[0.6875rem] font-extrabold uppercase tracking-[0.08em]",
+                            "shrink-0 px-2 py-0.5 font-heading text-[0.6875rem] font-extrabold uppercase tracking-[0.08em]",
                             weekend ? "bg-[#c9a24a] text-brand-deep" : "bg-rose-mist text-brand",
                           )}
                         >
                           {weekend ? t.weekendSeries : t.weekdaySeries}
                         </span>
                       </div>
-                      <p className="mt-0.5 hidden text-[0.875rem] leading-snug text-ink/80 sm:block">{c.subtitle[lang]}</p>
-                      <p className="mt-1 text-[0.8125rem] text-muted">{facts}</p>
+                      <p className="mt-0.5 hidden text-[0.875rem] leading-snug text-ink/80 sm:block md:line-clamp-2" title={c.subtitle[lang]}>{c.subtitle[lang]}</p>
+                      <p className="mt-1 text-[0.8125rem] text-muted md:truncate">{facts}</p>
                       {c.note && (
-                        <p className="mt-1 flex items-start gap-1.5 text-[0.8125rem] font-semibold text-brand">
-                          <Info aria-hidden="true" size={14} className="mt-0.5 shrink-0" />
-                          {c.note[lang]}
+                        <p className="mt-1 flex items-start gap-1.5 text-[0.8125rem] font-semibold text-brand md:items-center" title={c.note[lang]}>
+                          <Info aria-hidden="true" size={14} className="mt-0.5 shrink-0 md:mt-0" />
+                          <span className="md:truncate">{c.note[lang]}</span>
                         </p>
                       )}
                     </div>

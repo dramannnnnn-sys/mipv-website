@@ -77,8 +77,8 @@ export const courses: Course[] = [
     fee: 600,
     group: { price: 4500, maxParticipants: 20 },
     note: {
-      en: "Recommended: attend the MS ISO 9001:2026 Introduction and Understanding course first.",
-      bm: "Disyorkan menghadiri kursus Pengenalan dan Pemahaman MS ISO 9001:2026 terlebih dahulu.",
+      en: "Recommended: attend the MS ISO 9001:2026 introduction course first.",
+      bm: "Disyorkan hadiri kursus Pengenalan MS ISO 9001:2026 terlebih dahulu.",
     },
   },
 ];
