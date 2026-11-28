@@ -87,6 +87,9 @@ export function TrainingCalendar({
 
   const fmtDate = (s: string, opts: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(intlLocale, { timeZone: "UTC", ...opts }).format(asDate(s));
   const monthLabel = new Intl.DateTimeFormat(intlLocale, { timeZone: "UTC", month: "long", year: "numeric" }).format(new Date(Date.UTC(month.y, month.m, 1)));
+  // Malay short month names ("Ogos", not Intl's "Ogo").
+  const BM_MONTHS = ["Jan", "Feb", "Mac", "Apr", "Mei", "Jun", "Jul", "Ogos", "Sep", "Okt", "Nov", "Dis"];
+  const shortMonth = (d: string) => (lang === "bm" ? BM_MONTHS[Number(d.slice(5, 7)) - 1] : fmtDate(d, { month: "short" }));
   const rm = (n: number) => `RM ${n.toLocaleString("en-MY")}`;
 
   const grid = useMemo(() => {
@@ -437,53 +440,73 @@ export function TrainingCalendar({
         {upcoming.length === 0 ? (
           <p className="mt-5 border border-line bg-paper p-6 text-ink/85">{t.noneScheduled}</p>
         ) : (
-          <ul className="mt-5 space-y-5">
+          <ul className="mt-5 divide-y divide-line border border-line bg-white">
             {upcoming.map((s) => {
               const c = courseMap.get(s.courseId)!;
               const isOpen = open(s);
+              const weekend = isWeekend(s.date);
+              const facts = [c.mode[lang], c.duration[lang], s.time?.[lang], c.language[lang]].filter(Boolean).join(" · ");
               return (
                 <li
                   key={s.id}
                   id={`session-${s.id}`}
                   className={cx(
-                    "grid scroll-mt-28 border bg-white transition-shadow sm:grid-cols-[8.5rem_1fr]",
-                    highlight === s.id ? "border-brand shadow-[0_0_0_4px_rgba(122,0,25,0.15)]" : "border-line",
+                    "grid scroll-mt-28 grid-cols-[4.75rem_1fr] transition-colors sm:grid-cols-[5.5rem_1fr]",
+                    highlight === s.id && "bg-rose-mist/60",
                   )}
                 >
-                  <div className="flex flex-row items-center justify-center gap-3 bg-brand px-5 py-4 text-white sm:flex-col sm:gap-0 sm:py-6">
-                    <span className="font-heading text-[0.8125rem] font-extrabold uppercase tracking-[0.14em] text-white/80">
+                  <div className="flex flex-col items-center justify-center bg-brand px-2 py-3 text-center text-white">
+                    <span className="font-heading text-[0.6875rem] font-extrabold uppercase tracking-[0.12em] text-white/80">
                       {fmtDate(s.date, { weekday: "short" })}
                     </span>
-                    <span className="font-heading text-4xl font-extrabold leading-none sm:my-1 sm:text-5xl">{fmtDate(s.date, { day: "numeric" })}</span>
-                    <span className="font-heading text-[0.875rem] font-extrabold uppercase tracking-[0.1em]">
-                      {fmtDate(s.date, { month: "short", year: "numeric" })}
+                    <span className="whitespace-nowrap font-heading text-[1.5rem] font-extrabold leading-none sm:text-[1.75rem]">
+                      {fmtDate(s.date, { day: "numeric" })}
+                      {s.endDate && <span className="text-sm sm:text-base">–{fmtDate(s.endDate, { day: "numeric" })}</span>}
                     </span>
-                    {s.endDate && (
-                      <span className="text-[0.8125rem] text-white/85 sm:mt-1">– {fmtDate(s.endDate, { day: "numeric", month: "short" })}</span>
-                    )}
+                    <span className="mt-0.5 font-heading text-[0.6875rem] font-extrabold uppercase tracking-[0.08em]">
+                      {shortMonth(s.date)} {s.date.slice(0, 4)}
+                    </span>
                   </div>
-                  <div className="p-6 sm:p-7">
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                      <h3 className="font-heading text-xl font-extrabold text-ink">{c.title[lang]}</h3>
-                      <span
-                        className={cx(
-                          "px-2.5 py-1 font-heading text-[0.75rem] font-extrabold uppercase tracking-[0.1em]",
-                          isWeekend(s.date) ? "bg-[#c9a24a] text-brand-deep" : "bg-rose-mist text-brand",
-                        )}
-                      >
-                        {isWeekend(s.date) ? t.weekendSeries : t.weekdaySeries}
-                      </span>
+                  <div className="flex min-w-0 flex-col gap-3 px-4 py-3 md:flex-row md:items-center md:justify-between md:gap-6 md:px-5">
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                        <h3 className="font-heading text-[1.0625rem] font-extrabold leading-snug text-ink">{c.title[lang]}</h3>
+                        <span
+                          className={cx(
+                            "px-2 py-0.5 font-heading text-[0.6875rem] font-extrabold uppercase tracking-[0.08em]",
+                            weekend ? "bg-[#c9a24a] text-brand-deep" : "bg-rose-mist text-brand",
+                          )}
+                        >
+                          {weekend ? t.weekendSeries : t.weekdaySeries}
+                        </span>
+                      </div>
+                      <p className="mt-0.5 hidden text-[0.875rem] leading-snug text-ink/80 sm:block">{c.subtitle[lang]}</p>
+                      <p className="mt-1 text-[0.8125rem] text-muted">{facts}</p>
+                      {c.note && (
+                        <p className="mt-1 flex items-start gap-1.5 text-[0.8125rem] font-semibold text-brand">
+                          <Info aria-hidden="true" size={14} className="mt-0.5 shrink-0" />
+                          {c.note[lang]}
+                        </p>
+                      )}
                     </div>
-                    <p className="mt-1 text-ink/85">{c.subtitle[lang]}</p>
-                    <CourseFacts c={c} s={s} />
-                    <div className="mt-5 flex flex-col gap-4 border-t border-line pt-5 md:flex-row md:items-center md:justify-between">
-                      <Fees c={c} />
+                    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 md:shrink-0 md:flex-nowrap md:justify-end">
+                      <div className="md:text-right">
+                        <p className="whitespace-nowrap">
+                          <span className="font-heading text-lg font-extrabold text-brand">{rm(c.fee)}</span>{" "}
+                          <span className="text-[0.8125rem] text-muted">{t.perParticipant}</span>
+                        </p>
+                        {c.group && (
+                          <p className="text-[0.75rem] text-muted md:whitespace-nowrap">
+                            {t.groupLabel}: {rm(c.group.price)} / {c.group.maxParticipants} pax
+                          </p>
+                        )}
+                      </div>
                       {isOpen ? (
-                        <button type="button" onClick={() => chooseTarget(s.id)} className="btn btn-primary shrink-0">
+                        <button type="button" onClick={() => chooseTarget(s.id)} className="btn btn-primary min-h-10 shrink-0 px-4 text-[0.8125rem]">
                           {t.register}
                         </button>
                       ) : (
-                        <span className="shrink-0 font-semibold text-muted">{t.closed}</span>
+                        <span className="shrink-0 text-[0.875rem] font-semibold text-muted">{t.closed}</span>
                       )}
                     </div>
                   </div>
