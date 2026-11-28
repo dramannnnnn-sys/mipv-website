@@ -78,7 +78,7 @@ export function Header({ locale, nav }: { locale: Locale; nav: Dictionary["nav"]
         </Link>
 
         <nav aria-label={nav.mainNavLabel} className="hidden xl:block">
-          <ul className="flex items-center gap-5 2xl:gap-7">
+          <ul className="flex items-center gap-4 2xl:gap-7">
             {items.map((item) => {
               const active = isActive(item.slug);
               return (
@@ -105,7 +105,7 @@ export function Header({ locale, nav }: { locale: Locale; nav: Dictionary["nav"]
           <LanguageSwitcher locale={locale} label={nav.languageLabel} className="hidden sm:flex" />
           <Link
             href={href(locale, "contact")}
-            className="btn btn-primary hidden min-h-11 px-5 text-[0.8125rem] xl:inline-flex"
+            className="btn btn-primary hidden min-h-11 px-5 text-[0.8125rem] 2xl:inline-flex"
           >
             {nav.cta}
           </Link>
