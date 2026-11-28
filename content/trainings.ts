@@ -92,16 +92,17 @@ const FULL_DAY: Bilingual = { en: "9.00 am – 5.00 pm", bm: "9.00 pagi – 5.00
  * (2-day courses: Sat–Sun).
  * - ISO 9001: every 2 months from February.
  * - ISO 45001: twice a year.
- * - ISO 9001 Internal Audit: every 3 months from March.
+ * - ISO 9001 Internal Audit: every 3 months from March, always a few weeks
+ *   after an ISO 9001 Introduction session in the same or previous month.
  */
 export const sessions: Session[] = [
   // ISO 9001:2026 – every 2 months, alternating weekday / weekend
   { id: "iso9001-2027-02-17", courseId: "iso9001-2026", date: "2027-02-17", time: FULL_DAY }, // Wed
   { id: "iso9001-2027-04-17", courseId: "iso9001-2026", date: "2027-04-17", time: FULL_DAY }, // Sat
-  { id: "iso9001-2027-06-23", courseId: "iso9001-2026", date: "2027-06-23", time: FULL_DAY }, // Wed
+  { id: "iso9001-2027-06-02", courseId: "iso9001-2026", date: "2027-06-02", time: FULL_DAY }, // Wed
   { id: "iso9001-2027-08-07", courseId: "iso9001-2026", date: "2027-08-07", time: FULL_DAY }, // Sat
   { id: "iso9001-2027-10-13", courseId: "iso9001-2026", date: "2027-10-13", time: FULL_DAY }, // Wed
-  { id: "iso9001-2027-12-11", courseId: "iso9001-2026", date: "2027-12-11", time: FULL_DAY }, // Sat
+  { id: "iso9001-2027-12-04", courseId: "iso9001-2026", date: "2027-12-04", time: FULL_DAY }, // Sat
 
   // ISO 45001:2018 – twice a year, alternating weekday / weekend
   { id: "iso45001-2027-03-24", courseId: "iso45001-2018", date: "2027-03-24", time: FULL_DAY }, // Wed
@@ -109,9 +110,9 @@ export const sessions: Session[] = [
 
   // ISO 9001 Internal Audit (2 days) – every 3 months, alternating weekday / weekend
   { id: "ia9001-2027-03-30", courseId: "ia9001-2026", date: "2027-03-30", endDate: "2027-03-31", time: FULL_DAY }, // Tue–Wed
-  { id: "ia9001-2027-06-19", courseId: "ia9001-2026", date: "2027-06-19", endDate: "2027-06-20", time: FULL_DAY }, // Sat–Sun
+  { id: "ia9001-2027-06-26", courseId: "ia9001-2026", date: "2027-06-26", endDate: "2027-06-27", time: FULL_DAY }, // Sat–Sun
   { id: "ia9001-2027-09-08", courseId: "ia9001-2026", date: "2027-09-08", endDate: "2027-09-09", time: FULL_DAY }, // Wed–Thu
-  { id: "ia9001-2027-12-04", courseId: "ia9001-2026", date: "2027-12-04", endDate: "2027-12-05", time: FULL_DAY }, // Sat–Sun
+  { id: "ia9001-2027-12-18", courseId: "ia9001-2026", date: "2027-12-18", endDate: "2027-12-19", time: FULL_DAY }, // Sat–Sun
 ];
 
 /** Minimum participants for a session to run, and when it is confirmed. */
