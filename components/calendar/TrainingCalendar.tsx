@@ -340,9 +340,9 @@ export function TrainingCalendar({
     <>
       {/* Calendar + notice */}
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
-        <section aria-label={t.calendarLabel} className="lg:col-span-7">
+        <section aria-label={t.calendarLabel} className="lg:col-span-6">
           <div className="border border-line bg-white">
-            <div className="flex items-center justify-between border-b border-line px-5 py-4 sm:px-7">
+            <div className="flex items-center justify-between border-b border-line px-4 py-2 sm:px-5">
               <button
                 type="button"
                 onClick={() => shiftMonth(-1)}
@@ -351,7 +351,7 @@ export function TrainingCalendar({
               >
                 <ChevronLeft aria-hidden="true" size={22} />
               </button>
-              <h2 aria-live="polite" className="font-heading text-lg font-extrabold uppercase tracking-[0.1em] text-ink">
+              <h2 aria-live="polite" className="font-heading text-base font-extrabold uppercase tracking-[0.1em] text-ink">
                 {monthLabel}
               </h2>
               <button
@@ -363,10 +363,10 @@ export function TrainingCalendar({
                 <ChevronRight aria-hidden="true" size={22} />
               </button>
             </div>
-            <div className="p-3 sm:p-5">
+            <div className="p-3 sm:p-4">
               <div className="grid grid-cols-7 text-center font-heading text-[0.75rem] font-extrabold uppercase tracking-[0.08em] text-muted sm:text-[0.8125rem]">
                 {t.weekdays.map((w) => (
-                  <div key={w} className="py-2">
+                  <div key={w} className="py-1.5">
                     {w}
                   </div>
                 ))}
@@ -382,7 +382,7 @@ export function TrainingCalendar({
                       <div
                         key={d}
                         className={cx(
-                          "flex aspect-square items-center justify-center text-[0.9375rem] sm:text-base",
+                          "flex h-10 items-center justify-center text-[0.9375rem] sm:h-11",
                           d < today ? "text-muted/50" : "text-ink",
                           isToday && "border-2 border-brand font-bold",
                         )}
@@ -398,7 +398,7 @@ export function TrainingCalendar({
                       onClick={() => jumpToSession(list[0])}
                       title={names}
                       aria-label={`${fmtDate(d, { day: "numeric", month: "long", year: "numeric" })}: ${names}`}
-                      className="relative flex aspect-square items-center justify-center bg-brand text-[0.9375rem] font-extrabold text-white transition-colors hover:bg-brand-deep sm:text-base"
+                      className="relative flex h-10 items-center justify-center bg-brand text-[0.9375rem] font-extrabold text-white transition-colors hover:bg-brand-deep sm:h-11"
                     >
                       {dayNum}
                       {list.length > 1 && <span className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-white" aria-hidden="true" />}
@@ -406,7 +406,7 @@ export function TrainingCalendar({
                   );
                 })}
               </div>
-              <p className="mt-4 flex items-center gap-2 text-[0.875rem] text-muted">
+              <p className="mt-3 flex items-center gap-2 text-[0.8125rem] text-muted">
                 <span aria-hidden="true" className="inline-block h-3.5 w-3.5 bg-brand" />
                 {t.legend}
               </p>
@@ -414,7 +414,7 @@ export function TrainingCalendar({
           </div>
         </section>
 
-        <aside className="lg:col-span-5">
+        <aside className="lg:col-span-6">
           <div className="border-l-[6px] border-brand bg-rose-mist/60 p-6 sm:p-8">
             <h2 className="flex items-center gap-2 font-heading text-[0.9375rem] font-extrabold tracking-[0.14em] text-brand">
               <Info aria-hidden="true" size={20} />
