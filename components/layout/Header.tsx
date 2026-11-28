@@ -25,6 +25,7 @@ export function Header({ locale, nav }: { locale: Locale; nav: Dictionary["nav"]
     { slug: "services", label: nav.services },
     { slug: "approach", label: nav.approach },
     { slug: "industries", label: nav.industries },
+    { slug: "join", label: nav.join },
     { slug: "contact", label: nav.contact },
   ];
 

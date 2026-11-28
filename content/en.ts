@@ -48,6 +48,11 @@ export const en = {
         description:
           "Contact MIPV in Nilai, Negeri Sembilan, Malaysia. Email enquiry@mipv.com.my call +60 17-444 9446 / +60 18-955 3551, or WhatsApp +60 17-444 9446.",
       },
+      join: {
+        title: "Join Us",
+        description:
+          "Join MIPV as a consultant, trainer, researcher or associate. Upload your resume and tell us how you could contribute.",
+      },
       privacy: {
         title: "Privacy Policy",
         description: "How MIPV collects, uses and protects personal data under the Personal Data Protection Act 2010.",
@@ -71,6 +76,7 @@ export const en = {
     approach: "OUR APPROACH",
     industries: "INDUSTRIES",
     contact: "CONTACT",
+    join: "JOIN US",
     cta: "GET IN TOUCH",
     openMenu: "Open menu",
     closeMenu: "Close menu",
@@ -709,6 +715,60 @@ export const en = {
     },
   },
 
+  join: {
+    heading: "JOIN US",
+    subheading: "BUILD VALUE WITH MIPV.",
+    intro:
+      "MIPV works with professionals from many disciplines. If you would like to contribute your expertise as a consultant, trainer, researcher or associate, upload your resume and tell us briefly how you could add value.",
+    stepsHeading: "WHAT HAPPENS NEXT",
+    steps: [
+      "We review every submission we receive.",
+      "If there is a suitable opportunity, we will contact you by email or telephone.",
+      "Your details are used only to consider you for opportunities with MIPV.",
+    ],
+    form: {
+      heading: "SUBMIT YOUR INTEREST",
+      requiredNote: "Fields marked * are required.",
+      fullName: "Full Name",
+      email: "Email",
+      phone: "Contact Number",
+      resume: "Resume / CV",
+      resumeHint: "PDF or Word document (.pdf, .doc, .docx), maximum 4 MB.",
+      resumeChoose: "Choose file",
+      resumeNone: "No file selected",
+      pitch: "Your Pitch",
+      pitchHint: "Tell us who you are, your area of expertise and how you could contribute to MIPV.",
+      consent:
+        "I consent to MIPV collecting and using the personal data and resume I have provided to consider me for opportunities, in accordance with the",
+      consentLink: "Privacy Policy",
+      submit: "SUBMIT",
+      submitting: "SUBMITTING…",
+      successHeading: "THANK YOU. YOUR SUBMISSION HAS BEEN SENT.",
+      successText: "We have received your resume and pitch. If there is a suitable opportunity, we will contact you.",
+      sendAnother: "Submit another",
+      errorSummary: "Please correct the highlighted fields.",
+      errors: {
+        fullName: "Please enter your full name.",
+        email: "Please enter a valid email address.",
+        phone: "Please enter a valid contact number.",
+        resume: "Please attach your resume as a PDF or Word document.",
+        resumeSize: "Your file is larger than 4 MB. Please attach a smaller file.",
+        pitch: "Please write a pitch of at least 50 characters.",
+        consent: "Please confirm your consent so that we can consider your submission.",
+        tooLong: "This entry is too long.",
+        captcha: "Please complete the security check.",
+      },
+      server: {
+        notConfigured:
+          "Online submissions are not yet available. Your submission has not been sent. Please email your resume to enquiry@mipv.com.my.",
+        rateLimited: "Too many submissions have been received from your connection. Please wait a few minutes and try again.",
+        rejected: "Your submission could not be verified. Please try again, or email your resume to enquiry@mipv.com.my.",
+        failed: "Your submission could not be sent due to a technical problem. Please try again shortly, or email your resume to enquiry@mipv.com.my.",
+        network: "We could not reach the server. Please check your connection and try again.",
+      },
+    },
+  },
+
   footer: {
     tagline: "Integrated Expertise. Evidence-Based Solutions. Sustainable Value.",
     description: "An integrated multidisciplinary professional consultancy.",
@@ -742,14 +802,14 @@ export const en = {
         {
           title: "2. Personal data we collect",
           body: [
-            "When you submit the enquiry form, we collect the information you provide: your full name, organisation, email address, contact number (if provided), service of interest, subject and message.",
+            "When you submit the enquiry form, we collect the information you provide: your full name, organisation, email address, contact number (if provided), service of interest, subject and message. When you submit the Join Us form, we collect your full name, email address, contact number, resume and pitch.",
             "When you visit the website, our hosting provider may process limited technical information such as your IP address, browser type and the time of access, for security and operational purposes.",
           ],
         },
         {
           title: "3. How we use personal data",
           body: [
-            "We use personal data to respond to your enquiry, to communicate with you about the services you have asked about, to keep a record of our correspondence, and to protect the security of the website and prevent misuse of the enquiry form.",
+            "We use personal data to respond to your enquiry, to consider submissions made through the Join Us form for suitable opportunities, to communicate with you about the services you have asked about, to keep a record of our correspondence, and to protect the security of the website and prevent misuse of the enquiry form.",
             "We do not use your personal data for unsolicited marketing, and we do not sell personal data.",
           ],
         },

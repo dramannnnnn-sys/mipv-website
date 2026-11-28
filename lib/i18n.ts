@@ -23,7 +23,7 @@ export function getDictionary(locale: Locale): Dictionary {
 }
 
 /** Page slugs are shared by both languages (e.g. /en/about and /bm/about). */
-export const pages = ["", "about", "expertise", "services", "approach", "industries", "contact", "privacy", "terms"] as const;
+export const pages = ["", "about", "expertise", "services", "approach", "industries", "contact", "join", "privacy", "terms"] as const;
 export type PageSlug = (typeof pages)[number];
 
 /** Build an internal href such as /bm/services or /en. */

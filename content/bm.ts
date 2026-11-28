@@ -48,6 +48,11 @@ export const bm: Dictionary = {
         description:
           "Hubungi MIPV di Nilai, Negeri Sembilan, Malaysia. E-mel enquiry@mipv.com.my telefon +60 17-444 9446 / +60 18-955 3551, atau WhatsApp +60 17-444 9446.",
       },
+      join: {
+        title: "Sertai Kami",
+        description:
+          "Sertai MIPV sebagai perunding, jurulatih, penyelidik atau rakan bersekutu. Muat naik resume anda dan ceritakan bagaimana anda boleh menyumbang.",
+      },
       privacy: {
         title: "Dasar Privasi",
         description:
@@ -72,6 +77,7 @@ export const bm: Dictionary = {
     approach: "PENDEKATAN",
     industries: "INDUSTRI",
     contact: "HUBUNGI",
+    join: "SERTAI KAMI",
     cta: "HUBUNGI KAMI",
     openMenu: "Buka menu",
     closeMenu: "Tutup menu",
@@ -711,6 +717,60 @@ export const bm: Dictionary = {
     },
   },
 
+  join: {
+    heading: "SERTAI KAMI",
+    subheading: "BINA NILAI BERSAMA MIPV.",
+    intro:
+      "MIPV bekerjasama dengan profesional daripada pelbagai disiplin. Jika anda ingin menyumbang kepakaran sebagai perunding, jurulatih, penyelidik atau rakan bersekutu, muat naik resume anda dan ceritakan secara ringkas bagaimana anda boleh menambah nilai.",
+    stepsHeading: "APA SETERUSNYA",
+    steps: [
+      "Kami menyemak setiap permohonan yang diterima.",
+      "Sekiranya terdapat peluang yang sesuai, kami akan menghubungi anda melalui e-mel atau telefon.",
+      "Maklumat anda digunakan semata-mata untuk menilai anda bagi peluang bersama MIPV.",
+    ],
+    form: {
+      heading: "HANTAR MINAT ANDA",
+      requiredNote: "Ruangan bertanda * wajib diisi.",
+      fullName: "Nama Penuh",
+      email: "E-mel",
+      phone: "Nombor Telefon",
+      resume: "Resume / CV",
+      resumeHint: "Dokumen PDF atau Word (.pdf, .doc, .docx), maksimum 4 MB.",
+      resumeChoose: "Pilih fail",
+      resumeNone: "Tiada fail dipilih",
+      pitch: "Pitch Anda",
+      pitchHint: "Ceritakan tentang diri anda, bidang kepakaran anda dan bagaimana anda boleh menyumbang kepada MIPV.",
+      consent:
+        "Saya bersetuju MIPV mengumpul dan menggunakan data peribadi dan resume yang saya berikan untuk menilai saya bagi sebarang peluang, selaras dengan",
+      consentLink: "Dasar Privasi",
+      submit: "HANTAR",
+      submitting: "SEDANG DIHANTAR…",
+      successHeading: "TERIMA KASIH. PERMOHONAN ANDA TELAH DIHANTAR.",
+      successText: "Kami telah menerima resume dan pitch anda. Sekiranya terdapat peluang yang sesuai, kami akan menghubungi anda.",
+      sendAnother: "Hantar permohonan lain",
+      errorSummary: "Sila betulkan ruangan yang ditandakan.",
+      errors: {
+        fullName: "Sila masukkan nama penuh anda.",
+        email: "Sila masukkan alamat e-mel yang sah.",
+        phone: "Sila masukkan nombor telefon yang sah.",
+        resume: "Sila lampirkan resume anda dalam format PDF atau Word.",
+        resumeSize: "Saiz fail anda melebihi 4 MB. Sila lampirkan fail yang lebih kecil.",
+        pitch: "Sila tulis pitch sekurang-kurangnya 50 aksara.",
+        consent: "Sila sahkan persetujuan anda supaya kami boleh menilai permohonan anda.",
+        tooLong: "Maklumat ini terlalu panjang.",
+        captcha: "Sila lengkapkan semakan keselamatan.",
+      },
+      server: {
+        notConfigured:
+          "Penghantaran dalam talian belum tersedia. Permohonan anda belum dihantar. Sila e-mel resume anda ke enquiry@mipv.com.my.",
+        rateLimited: "Terlalu banyak penghantaran diterima daripada sambungan anda. Sila tunggu beberapa minit dan cuba lagi.",
+        rejected: "Permohonan anda tidak dapat disahkan. Sila cuba lagi, atau e-mel resume anda ke enquiry@mipv.com.my.",
+        failed: "Permohonan anda tidak dapat dihantar kerana masalah teknikal. Sila cuba sebentar lagi, atau e-mel resume anda ke enquiry@mipv.com.my.",
+        network: "Kami tidak dapat menghubungi pelayan. Sila semak sambungan anda dan cuba lagi.",
+      },
+    },
+  },
+
   footer: {
     tagline: "Kepakaran Bersepadu. Penyelesaian Berasaskan Bukti. Nilai Mampan.",
     description: "Firma perunding profesional multidisiplin bersepadu.",
@@ -744,14 +804,14 @@ export const bm: Dictionary = {
         {
           title: "2. Data peribadi yang dikumpul",
           body: [
-            "Apabila anda menghantar borang pertanyaan, kami mengumpul maklumat yang anda berikan, iaitu nama penuh, organisasi, alamat e-mel, nombor telefon (jika diberikan), perkhidmatan yang diminati, perkara dan mesej.",
+            "Apabila anda menghantar borang pertanyaan, kami mengumpul maklumat yang anda berikan, iaitu nama penuh, organisasi, alamat e-mel, nombor telefon (jika diberikan), perkhidmatan yang diminati, perkara dan mesej. Apabila anda menghantar borang Sertai Kami, kami mengumpul nama penuh, alamat e-mel, nombor telefon, resume dan pitch anda.",
             "Apabila anda melayari laman web ini, penyedia hos kami mungkin memproses maklumat teknikal yang terhad seperti alamat IP, jenis pelayar dan masa akses, bagi tujuan keselamatan dan operasi.",
           ],
         },
         {
           title: "3. Cara data peribadi digunakan",
           body: [
-            "Kami menggunakan data peribadi untuk menjawab pertanyaan anda, berhubung dengan anda mengenai perkhidmatan yang ditanya, menyimpan rekod surat-menyurat, serta melindungi keselamatan laman web dan mencegah penyalahgunaan borang pertanyaan.",
+            "Kami menggunakan data peribadi untuk menjawab pertanyaan anda, menilai permohonan melalui borang Sertai Kami bagi peluang yang sesuai, berhubung dengan anda mengenai perkhidmatan yang ditanya, menyimpan rekod surat-menyurat, serta melindungi keselamatan laman web dan mencegah penyalahgunaan borang pertanyaan.",
             "Kami tidak menggunakan data peribadi anda untuk pemasaran yang tidak diminta, dan kami tidak menjual data peribadi.",
           ],
         },
