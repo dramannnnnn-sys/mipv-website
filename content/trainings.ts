@@ -64,8 +64,24 @@ export const courses: Course[] = [
   },
 ];
 
-/** Scheduled sessions. Empty until dates are confirmed. */
-export const sessions: Session[] = [];
+const FULL_DAY: Bilingual = { en: "9.00 am – 5.00 pm", bm: "9.00 pagi – 5.00 petang" };
+
+/**
+ * Scheduled sessions.
+ * ISO 9001: every 3 months from February 2027, two series per month —
+ * a weekday (Wednesday) and a weekend (Saturday) — chosen away from
+ * Malaysian public holidays and long weekends.
+ */
+export const sessions: Session[] = [
+  { id: "iso9001-2027-02-17", courseId: "iso9001-2026", date: "2027-02-17", time: FULL_DAY }, // Wednesday (weekday series)
+  { id: "iso9001-2027-02-20", courseId: "iso9001-2026", date: "2027-02-20", time: FULL_DAY }, // Saturday (weekend series)
+  { id: "iso9001-2027-05-05", courseId: "iso9001-2026", date: "2027-05-05", time: FULL_DAY }, // Wednesday (weekday series)
+  { id: "iso9001-2027-05-08", courseId: "iso9001-2026", date: "2027-05-08", time: FULL_DAY }, // Saturday (weekend series)
+  { id: "iso9001-2027-08-04", courseId: "iso9001-2026", date: "2027-08-04", time: FULL_DAY }, // Wednesday (weekday series)
+  { id: "iso9001-2027-08-07", courseId: "iso9001-2026", date: "2027-08-07", time: FULL_DAY }, // Saturday (weekend series)
+  { id: "iso9001-2027-11-10", courseId: "iso9001-2026", date: "2027-11-10", time: FULL_DAY }, // Wednesday (weekday series)
+  { id: "iso9001-2027-11-13", courseId: "iso9001-2026", date: "2027-11-13", time: FULL_DAY }, // Saturday (weekend series)
+];
 
 /** Minimum participants for a session to run, and when it is confirmed. */
 export const TRAINING_RULES = { minParticipants: 5, confirmDaysBefore: 7 } as const;

@@ -34,6 +34,7 @@ const fill = (s: string, vars: Record<string, string | number>) => s.replace(/\{
 const pad = (n: number) => String(n).padStart(2, "0");
 const iso = (y: number, m: number, d: number) => `${y}-${pad(m + 1)}-${pad(d)}`;
 const asDate = (s: string) => new Date(`${s}T00:00:00Z`);
+const isWeekend = (s: string) => [0, 6].includes(asDate(s).getUTCDay());
 
 /** Every date covered by a session (start to end inclusive). */
 function sessionDays(s: Session) {
@@ -124,7 +125,7 @@ export function TrainingCalendar({
     ...upcoming.filter(open).map((s) => {
       const c = courseMap.get(s.courseId)!;
       const date = `${fmtDate(s.date, { day: "numeric", month: "short", year: "numeric" })}${s.endDate ? ` – ${fmtDate(s.endDate, { day: "numeric", month: "short", year: "numeric" })}` : ""}`;
-      return { value: s.id, label: `${c.title[lang]} – ${date}` };
+      return { value: s.id, label: `${c.title[lang]} – ${date} (${isWeekend(s.date) ? t.weekendSeries : t.weekdaySeries})` };
     }),
     ...tbaCourses.map((c) => ({ value: `interest:${c.id}`, label: `${c.title[lang]} – ${t.form.interestSuffix}` })),
   ];
@@ -442,7 +443,17 @@ export function TrainingCalendar({
                     )}
                   </div>
                   <div className="p-6 sm:p-7">
-                    <h3 className="font-heading text-xl font-extrabold text-ink">{c.title[lang]}</h3>
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                      <h3 className="font-heading text-xl font-extrabold text-ink">{c.title[lang]}</h3>
+                      <span
+                        className={cx(
+                          "px-2.5 py-1 font-heading text-[0.75rem] font-extrabold uppercase tracking-[0.1em]",
+                          isWeekend(s.date) ? "bg-[#c9a24a] text-brand-deep" : "bg-rose-mist text-brand",
+                        )}
+                      >
+                        {isWeekend(s.date) ? t.weekendSeries : t.weekdaySeries}
+                      </span>
+                    </div>
                     <p className="mt-1 text-ink/85">{c.subtitle[lang]}</p>
                     <CourseFacts c={c} s={s} />
                     <div className="mt-5 flex flex-col gap-4 border-t border-line pt-5 md:flex-row md:items-center md:justify-between">

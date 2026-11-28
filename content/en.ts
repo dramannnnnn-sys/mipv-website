@@ -747,6 +747,8 @@ export const en = {
     duration: "Duration",
     language: "Language",
     time: "Time",
+    weekdaySeries: "Weekday series",
+    weekendSeries: "Weekend series",
     register: "REGISTER",
     registerInterest: "REGISTER INTEREST",
     closed: "Registration closed",

@@ -749,6 +749,8 @@ export const bm: Dictionary = {
     duration: "Tempoh",
     language: "Bahasa",
     time: "Masa",
+    weekdaySeries: "Siri hari bekerja",
+    weekendSeries: "Siri hujung minggu",
     register: "DAFTAR",
     registerInterest: "DAFTAR MINAT",
     closed: "Pendaftaran ditutup",
