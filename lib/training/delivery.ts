@@ -35,16 +35,19 @@ export async function deliverRegistration(
       ? `${formatDate(target.session.date)}${target.session.endDate ? ` – ${formatDate(target.session.endDate)}` : ""}${target.session.time ? `, ${target.session.time.en}` : ""}`
       : "Dates to be announced (registration of interest)";
   const submitted = new Date().toLocaleString("en-MY", { timeZone: "Asia/Kuala_Lumpur", dateStyle: "full", timeStyle: "short" });
-  const subject = `[MIPV Training] ${course.title.en} – ${target.kind === "session" ? target.session.date : "Interest"} – ${r.fullName}`.slice(0, 200);
+  const who = r.regType === "group" ? `Group ${r.participants} pax – ${r.organisation}` : r.fullName;
+  const subject = `[MIPV Training] ${course.title.en} – ${target.kind === "session" ? target.session.date : "Interest"} – ${who}${r.quotation ? " – QUOTATION" : ""}`.slice(0, 200);
 
   const rows: Array<[string, string]> = [
     ["Training", `${course.title.en} – ${course.subtitle.en}`],
     ["Date", when],
     ["Session ID", target.kind === "session" ? target.session.id : "—"],
-    ["Full name", r.fullName],
+    ["Registration type", r.regType === "group" ? `Group – ${r.participants} participants` : "Individual"],
+    [r.regType === "group" ? "Contact person" : "Full name", r.fullName],
     ["Contact number", r.phone],
     ["Email", r.email],
     ["Organisation", r.organisation],
+    ["Quotation needed", r.quotation ? "YES – please send a quotation" : "No"],
     ["Fee", `RM ${course.fee} per participant${course.group ? ` · Group RM ${course.group.price.toLocaleString("en-MY")} up to ${course.group.maxParticipants}` : ""}`],
     ["Site language", meta.locale.toUpperCase()],
     ["Privacy consent", r.consent ? "Given" : "Not given"],

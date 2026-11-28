@@ -28,7 +28,7 @@ type Status = "idle" | "submitting" | "success" | "error";
 type ServerError = keyof T["form"]["server"];
 
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
-const empty = { target: "", fullName: "", phone: "", email: "", organisation: "", consent: false };
+const empty = { target: "", regType: "", participants: "", fullName: "", phone: "", email: "", organisation: "", quotation: false, consent: false };
 
 const fill = (s: string, vars: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? ""));
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -130,6 +130,13 @@ export function TrainingCalendar({
     ...tbaCourses.map((c) => ({ value: `interest:${c.id}`, label: `${c.title[lang]} – ${t.form.interestSuffix}` })),
   ];
   const targetOk = (v: string) => targets.some((x) => x.value === v);
+  const selectedCourse = values.target.startsWith("interest:")
+    ? courseMap.get(values.target.slice("interest:".length))
+    : courseMap.get(sessions.find((s) => s.id === values.target)?.courseId ?? "");
+  const groupInfo = (selectedCourse ?? courses.find((c) => c.group))?.group;
+  const groupHint = groupInfo
+    ? fill(t.form.participantsHint, { price: groupInfo.price.toLocaleString("en-MY"), max: groupInfo.maxParticipants })
+    : null;
 
   const renderTurnstile = useCallback(() => {
     if (!TURNSTILE_SITE_KEY || !window.turnstile || !turnstileRef.current || widgetId.current) return;
@@ -575,9 +582,79 @@ export function TrainingCalendar({
                 {errorText("target")}
               </div>
 
+              <fieldset aria-describedby={errors.regType ? ids("regType").errorId : undefined}>
+                <legend className="font-heading text-[0.9375rem] font-bold text-ink">
+                  {t.form.regType}
+                  <span aria-hidden="true" className="ml-1 text-crimson">
+                    *
+                  </span>
+                </legend>
+                <div className="mt-2 grid gap-3 sm:grid-cols-2">
+                  {(["individual", "group"] as const).map((kind) => {
+                    const checked = values.regType === kind;
+                    return (
+                      <label
+                        key={kind}
+                        className={cx(
+                          "flex cursor-pointer items-start gap-3 border-2 p-4 transition-colors focus-within:ring-4 focus-within:ring-brand/15",
+                          checked ? "border-brand bg-rose-mist/50" : errors.regType ? "border-crimson" : "border-line hover:border-bar-1",
+                        )}
+                      >
+                        <input
+                          type="radio"
+                          name="regType"
+                          value={kind}
+                          checked={checked}
+                          onChange={() => {
+                            set("regType", kind);
+                            if (errors.participants) setErrors((e) => ({ ...e, participants: undefined }));
+                          }}
+                          className="mt-1 h-5 w-5 shrink-0 accent-[var(--color-brand)]"
+                        />
+                        <span>
+                          <span className="flex items-center gap-2 font-heading font-extrabold text-ink">
+                            {kind === "group" && <Users aria-hidden="true" size={18} className="text-brand" />}
+                            {kind === "individual" ? t.form.individual : t.form.group}
+                          </span>
+                          <span className="mt-0.5 block text-[0.9375rem] text-muted">
+                            {kind === "individual" ? t.form.individualHint : t.form.groupHint}
+                          </span>
+                        </span>
+                      </label>
+                    );
+                  })}
+                </div>
+                {errorText("regType")}
+              </fieldset>
+
+              {values.regType === "group" && (
+                <div>
+                  {label("participants", t.form.participants)}
+                  {groupHint && (
+                    <p id={`${uid}-participants-hint`} className="mt-1 text-[0.9375rem] text-muted">
+                      {groupHint}
+                    </p>
+                  )}
+                  <input
+                    {...a11y("participants")}
+                    aria-describedby={cx(errors.participants && ids("participants").errorId, groupHint && `${uid}-participants-hint`) || undefined}
+                    type="number"
+                    inputMode="numeric"
+                    min={REG_LIMITS.participants.min}
+                    max={REG_LIMITS.participants.max}
+                    step={1}
+                    required
+                    value={values.participants}
+                    onChange={(e) => set("participants", e.target.value)}
+                    className={cx(inputCls(!!errors.participants), "sm:max-w-xs")}
+                  />
+                  {errorText("participants")}
+                </div>
+              )}
+
               <div className="grid gap-6 sm:grid-cols-2">
                 <div>
-                  {label("fullName", t.form.fullName)}
+                  {label("fullName", values.regType === "group" ? t.form.contactName : t.form.fullName)}
                   <input
                     {...a11y("fullName")}
                     type="text"
@@ -633,6 +710,26 @@ export function TrainingCalendar({
                     className={inputCls(!!errors.organisation)}
                   />
                   {errorText("organisation")}
+                </div>
+              </div>
+
+              <div className="border-2 border-line bg-paper p-4">
+                <div className="flex items-start gap-3">
+                  <input
+                    id={`${uid}-quotation`}
+                    name="quotation"
+                    type="checkbox"
+                    checked={values.quotation}
+                    onChange={(e) => set("quotation", e.target.checked)}
+                    aria-describedby={`${uid}-quotation-hint`}
+                    className="mt-1 h-5 w-5 shrink-0 accent-[var(--color-brand)]"
+                  />
+                  <label htmlFor={`${uid}-quotation`} className="cursor-pointer">
+                    <span className="block font-heading font-extrabold text-ink">{t.form.quotation}</span>
+                    <span id={`${uid}-quotation-hint`} className="mt-0.5 block text-[0.9375rem] text-muted">
+                      {t.form.quotationHint}
+                    </span>
+                  </label>
                 </div>
               </div>
 
