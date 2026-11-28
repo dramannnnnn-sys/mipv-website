@@ -62,25 +62,50 @@ export const courses: Course[] = [
     fee: 325,
     group: { price: 3000, maxParticipants: 20 },
   },
+  {
+    id: "ia9001-2026",
+    title: { en: "MS ISO 9001:2026 Internal Audit", bm: "Audit Dalaman MS ISO 9001:2026" },
+    subtitle: {
+      en: "Internal Quality Audit: Planning, Conducting and Reporting (guided by ISO 19011)",
+      bm: "Audit Kualiti Dalaman: Perancangan, Pelaksanaan dan Pelaporan (berpandukan ISO 19011)",
+    },
+    mode: { en: "Live online", bm: "Dalam talian secara langsung" },
+    duration: { en: "2 days", bm: "2 hari" },
+    language: { en: "English / Bahasa Melayu", bm: "Bahasa Melayu / Inggeris" },
+    fee: 650,
+    group: { price: 6000, maxParticipants: 20 },
+  },
 ];
 
 const FULL_DAY: Bilingual = { en: "9.00 am – 5.00 pm", bm: "9.00 pagi – 5.00 petang" };
 
 /**
- * Scheduled sessions.
- * ISO 9001: every 3 months from February 2027, two series per month —
- * a weekday (Wednesday) and a weekend (Saturday) — chosen away from
- * Malaysian public holidays and long weekends.
+ * Scheduled sessions (2027). Weekday and weekend runs alternate for each
+ * course, and dates are chosen away from Malaysian public holidays and long
+ * weekends. Weekday = Wednesday (2-day courses: Tue–Wed), weekend = Saturday
+ * (2-day courses: Sat–Sun).
+ * - ISO 9001: every 2 months from February.
+ * - ISO 45001: twice a year.
+ * - ISO 9001 Internal Audit: every 3 months from March.
  */
 export const sessions: Session[] = [
-  { id: "iso9001-2027-02-17", courseId: "iso9001-2026", date: "2027-02-17", time: FULL_DAY }, // Wednesday (weekday series)
-  { id: "iso9001-2027-02-20", courseId: "iso9001-2026", date: "2027-02-20", time: FULL_DAY }, // Saturday (weekend series)
-  { id: "iso9001-2027-05-05", courseId: "iso9001-2026", date: "2027-05-05", time: FULL_DAY }, // Wednesday (weekday series)
-  { id: "iso9001-2027-05-08", courseId: "iso9001-2026", date: "2027-05-08", time: FULL_DAY }, // Saturday (weekend series)
-  { id: "iso9001-2027-08-04", courseId: "iso9001-2026", date: "2027-08-04", time: FULL_DAY }, // Wednesday (weekday series)
-  { id: "iso9001-2027-08-07", courseId: "iso9001-2026", date: "2027-08-07", time: FULL_DAY }, // Saturday (weekend series)
-  { id: "iso9001-2027-11-10", courseId: "iso9001-2026", date: "2027-11-10", time: FULL_DAY }, // Wednesday (weekday series)
-  { id: "iso9001-2027-11-13", courseId: "iso9001-2026", date: "2027-11-13", time: FULL_DAY }, // Saturday (weekend series)
+  // ISO 9001:2026 – every 2 months, alternating weekday / weekend
+  { id: "iso9001-2027-02-17", courseId: "iso9001-2026", date: "2027-02-17", time: FULL_DAY }, // Wed
+  { id: "iso9001-2027-04-17", courseId: "iso9001-2026", date: "2027-04-17", time: FULL_DAY }, // Sat
+  { id: "iso9001-2027-06-23", courseId: "iso9001-2026", date: "2027-06-23", time: FULL_DAY }, // Wed
+  { id: "iso9001-2027-08-07", courseId: "iso9001-2026", date: "2027-08-07", time: FULL_DAY }, // Sat
+  { id: "iso9001-2027-10-13", courseId: "iso9001-2026", date: "2027-10-13", time: FULL_DAY }, // Wed
+  { id: "iso9001-2027-12-11", courseId: "iso9001-2026", date: "2027-12-11", time: FULL_DAY }, // Sat
+
+  // ISO 45001:2018 – twice a year, alternating weekday / weekend
+  { id: "iso45001-2027-03-24", courseId: "iso45001-2018", date: "2027-03-24", time: FULL_DAY }, // Wed
+  { id: "iso45001-2027-09-25", courseId: "iso45001-2018", date: "2027-09-25", time: FULL_DAY }, // Sat
+
+  // ISO 9001 Internal Audit (2 days) – every 3 months, alternating weekday / weekend
+  { id: "ia9001-2027-03-30", courseId: "ia9001-2026", date: "2027-03-30", endDate: "2027-03-31", time: FULL_DAY }, // Tue–Wed
+  { id: "ia9001-2027-06-19", courseId: "ia9001-2026", date: "2027-06-19", endDate: "2027-06-20", time: FULL_DAY }, // Sat–Sun
+  { id: "ia9001-2027-09-08", courseId: "ia9001-2026", date: "2027-09-08", endDate: "2027-09-09", time: FULL_DAY }, // Wed–Thu
+  { id: "ia9001-2027-12-04", courseId: "ia9001-2026", date: "2027-12-04", endDate: "2027-12-05", time: FULL_DAY }, // Sat–Sun
 ];
 
 /** Minimum participants for a session to run, and when it is confirmed. */

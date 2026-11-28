@@ -124,7 +124,12 @@ export function TrainingCalendar({
   const targets = [
     ...upcoming.filter(open).map((s) => {
       const c = courseMap.get(s.courseId)!;
-      const date = `${fmtDate(s.date, { day: "numeric", month: "short", year: "numeric" })}${s.endDate ? ` – ${fmtDate(s.endDate, { day: "numeric", month: "short", year: "numeric" })}` : ""}`;
+      const long = { day: "numeric", month: "long", year: "numeric" } as const;
+      const date = !s.endDate
+        ? fmtDate(s.date, long)
+        : s.endDate.slice(0, 7) === s.date.slice(0, 7)
+          ? `${Number(s.date.slice(8))}–${fmtDate(s.endDate, long)}`
+          : `${fmtDate(s.date, { day: "numeric", month: "long" })} – ${fmtDate(s.endDate, long)}`;
       return { value: s.id, label: `${c.title[lang]} – ${date} (${isWeekend(s.date) ? t.weekendSeries : t.weekdaySeries})` };
     }),
     ...tbaCourses.map((c) => ({ value: `interest:${c.id}`, label: `${c.title[lang]} – ${t.form.interestSuffix}` })),
